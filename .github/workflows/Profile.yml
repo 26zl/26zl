@@ -16,6 +16,8 @@ jobs:
     steps:
       # Every step that writes dist/ as the runner user runs before snk, whose root container leaves files there; the push step chowns them back.
       - name: Build badge data
+        # An explicit bash shell adds pipefail, so a failed gh call fails the job instead of publishing wrong totals.
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
