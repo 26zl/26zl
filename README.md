@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117%2C50:0d1117%2C100:161b22&height=200&section=header&text=Hello!%20Welcome%20to%20my%20GitHub%20%F0%9F%91%8B&fontColor=c9d1d9&fontSize=38&fontAlignY=42&animation=fadeIn" />
-    <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffffff,50:ffffff,100:f6f8fa&height=200&section=header&text=Hello!%20Welcome%20to%20my%20GitHub%20%F0%9F%91%8B&fontColor=1f2328&fontSize=38&fontAlignY=42&animation=fadeIn" alt="header" />
+    <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffffff,50:ffffff,100:f6f8fa&height=200&section=header&text=Hello!%20Welcome%20to%20my%20GitHub%20%F0%9F%91%8B&fontColor=1f2328&fontSize=38&fontAlignY=42&animation=fadeIn" alt="Hello! Welcome to my GitHub" />
   </picture>
 </p>
 
@@ -34,6 +34,6 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:161b22%2C50:0d1117%2C100:0d1117&height=120&section=footer&reversal=true" />
-    <img src="https://capsule-render.vercel.app/api?type=waving&color=0:f6f8fa,50:ffffff,100:ffffff&height=120&section=footer&reversal=true" alt="footer" />
+    <img src="https://capsule-render.vercel.app/api?type=waving&color=0:f6f8fa,50:ffffff,100:ffffff&height=120&section=footer&reversal=true" alt="" />
   </picture>
 </p>

@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 jobs:
+  # The third-party actions run here, with a token that can only read.
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 15
     steps:
-      # Every step that writes dist/ as the runner user runs before snk, whose root container leaves files there; the push step chowns them back.
+      # Every step that writes dist/ as the runner user runs before snk, whose root container leaves files there.
       - name: Build badge data
         # An explicit bash shell adds pipefail, so a failed gh call fails the job instead of publishing wrong totals.
         shell: bash
@@ -62,13 +62,30 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-assets
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-assets
+          path: dist
+
       # Force-pushed orphan branch so daily regenerations never grow history on main.
       - name: Push to output branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # The snk container writes dist/ as root; reclaim it for the runner user.
-          sudo chown -R "$(id -u)":"$(id -g)" dist
           cd dist
           git init -b output
           git config user.name "github-actions[bot]"
