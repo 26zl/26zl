@@ -36,7 +36,7 @@ jobs:
           badge "Total Forks" "$forks" > dist/forks.json
 
       # Renders every theme into profile-summary-card-output/; only the two cards the README shows are kept.
-      - uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
+      - uses: vn7n24fzkq/github-profile-summary-cards@b3a5e6338c3e18d17c57d7e5e14748681ae433b0 # v0.14.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
